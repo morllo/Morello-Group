@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morello Group — Since 1952</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300;1,400&family=Cormorant+SC:wght@300;400;500&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+
+/* ─── RESET & ROOT ─────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black:    #060606;
+  --black2:   #0c0c0c;
+  --black3:   #111;
+  --cream:    #E4D9C8;
+  --cream2:   #B8A98E;
+  --cream3:   #7A6E5E;
+  --gold:     #B8935A;
+  --gold2:    #9A7840;
+  --gold3:    #D4AE78;
+  --gold-dim: #5A4820;
+  --line:     #1C1914;
+  --line2:    #252018;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.75;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* ─── CUSTOM CURSOR ─────────────────────────────── */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width .25s, height .25s, background .25s;
+  mix-blend-mode: difference;
+}
+.cursor.hover { width: 32px; height: 32px; background: var(--gold3); }
+
+/* ─── NOISE OVERLAY ─────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ─── NAVIGATION ─────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 28px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: normal;
+}
+
+nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(6,6,6,0.95) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.nav-logo {
+  font-family: 'Cormorant SC', serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: var(--cream);
+  text-decoration: none;
+  position: relative;
+}
+
+.nav-links {
+  display: flex;
+  gap: 44px;
+  list-style: none;
+  position: relative;
+}
+
+.nav-links a {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cream3);
+  text-decoration: none;
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--gold3); }
+
+/* ─── HERO ─────────────────────────────── */
+#hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-line {
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold-dim) 30%, var(--gold-dim) 70%, transparent);
+  transform: translateX(-50%);
+  opacity: 0.3;
+}
+
+.hero-inner {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 200;
+  letter-spacing: 0.7em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp .9s ease forwards .3s;
+}
+
+.hero-title {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(52px, 10vw, 110px);
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: var(--cream);
+  line-height: 1;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards .55s;
+}
+
+.hero-rule {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  margin: 44px auto;
+  opacity: 0;
+  animation: fadeIn .8s ease forwards .9s;
+}
+
+.hero-tagline {
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 200;
+  color: var(--cream2);
+  letter-spacing: 0.08em;
+  opacity: 0;
+  animation: fadeUp .8s ease forwards 1.1s;
+}
+
+.hero-year {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 200;
+  letter-spacing: 0.5em;
+  color: var(--gold-dim);
+  margin-top: 48px;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn .8s ease forwards 1.4s;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 1.8s;
+}
+
+.scroll-cue span {
+  font-family: 'Jost', sans-serif;
+  font-size: 8px;
+  font-weight: 200;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--cream3);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold-dim), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+/* ─── SECTIONS SHARED ─────────────────────────────── */
+.section {
+  padding: 120px 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-full { padding: 120px 0; }
+
+.section-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 200;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: var(--gold-dim);
+}
+
+.section-heading {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 32px;
+}
+
+.section-body {
+  font-size: 17px;
+  color: var(--cream2);
+  line-height: 1.85;
+  max-width: 640px;
+}
+
+.section-body + .section-body { margin-top: 18px; }
+
+/* ─── DIVIDER ─────────────────────────────── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--line2) 20%, var(--line2) 80%, transparent);
+}
+
+/* ─── ABOUT ─────────────────────────────── */
+#about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+
+.about-quote {
+  font-size: clamp(22px, 3vw, 34px);
+  font-style: italic;
+  font-weight: 200;
+  color: var(--cream);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  border-left: 1px solid var(--gold);
+  padding-left: 36px;
+}
+
+.about-quote cite {
+  display: block;
+  font-style: normal;
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 200;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 24px;
+}
+
+/* ─── SECTORS ─────────────────────────────── */
+#sectors-wrap {
+  background: var(--black2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.sector-item {
+  padding: 64px 52px;
+  border-right: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: background .4s;
+}
+
+.sector-item:last-child { border-right: none; }
+.sector-item:nth-child(4) { border-top: 1px solid var(--line); }
+.sector-item:nth-child(5) { border-top: 1px solid var(--line); border-right: 1px solid var(--line); }
+.sector-item:nth-child(6) { border-top: 1px solid var(--line); border-right: none; }
+
+.sector-item:hover { background: var(--black3); }
+
+.sector-num {
+  font-family: 'Cormorant SC', serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  margin-bottom: 28px;
+}
+
+.sector-name {
+  font-family: 'Cormorant SC', serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+
+.sector-desc {
+  font-size: 14.5px;
+  color: var(--cream3);
+  line-height: 1.75;
+}
+
+.sector-line {
+  position: absolute;
+  bottom: 0; left: 52px;
+  height: 1px;
+  width: 0;
+  background: var(--gold);
+  transition: width .5s ease;
+}
+
+.sector-item:hover .sector-line { width: calc(100% - 104px); }
+
+/* ─── NUMBERS ─────────────────────────────── */
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 80px;
+}
+
+.number-item {
+  background: var(--black);
+  padding: 56px 44px;
+  text-align: center;
+}
+
+.number-val {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 300;
+  color: var(--gold3);
+  display: block;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.number-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 200;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--cream3);
+}
+
+/* ─── LEADERSHIP ─────────────────────────────── */
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  margin-top: 16px;
+}
+
+.leader-item {
+  padding: 44px 52px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  transition: background .3s;
+}
+
+.leader-item:nth-child(even) { border-right: none; }
+.leader-item:nth-last-child(-n+2) { border-bottom: none; }
+
+.leader-item:hover { background: var(--black3); }
+
+.leader-name {
+  font-family: 'Cormorant SC', serif;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+
+.leader-role {
+  font-family: 'Jost', sans-serif;
+  font-size: 9.5px;
+  font-weight: 200;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.leader-bio {
+  font-size: 14.5px;
+  color: var(--cream3);
+  line-height: 1.7;
+}
+
+.leader-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px;
+  height: 0;
+  background: var(--gold);
+  transition: height .4s ease;
+}
+
+.leader-item:hover .leader-accent { height: 100%; }
+
+/* Chairman special */
+.leader-item.chairman {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  border-right: none;
+}
+
+.chairman-left .leader-name {
+  font-size: clamp(24px, 3.5vw, 38px);
+  margin-bottom: 10px;
+}
+
+.chairman-statement {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--cream2);
+  line-height: 1.8;
+  border-left: 1px solid var(--gold-dim);
+  padding-left: 28px;
+  margin-top: 8px;
+}
+
+/* ─── LEGACY BAND ─────────────────────────────── */
+#legacy-band {
+  background: var(--black2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 100px 60px;
+  text-align: center;
+}
+
+.legacy-quote {
+  font-size: clamp(20px, 3vw, 30px);
+  font-style: italic;
+  font-weight: 200;
+  color: var(--cream);
+  max-width: 780px;
+  margin: 0 auto;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+}
+
+.legacy-sub {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 200;
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-top: 40px;
+}
+
+/* ─── OFFICES ─────────────────────────────── */
+.offices-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 16px;
+}
+
+.office-item {
+  border-top: 1px solid var(--gold-dim);
+  padding-top: 32px;
+}
+
+.office-city {
+  font-family: 'Cormorant SC', serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  margin-bottom: 20px;
+}
+
+.office-tag {
+  font-family: 'Jost', sans-serif;
+  font-size: 8.5px;
+  font-weight: 200;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.office-addr {
+  font-size: 14.5px;
+  color: var(--cream3);
+  line-height: 1.8;
+}
+
+/* ─── CONTACT ─────────────────────────────── */
+#contact-band {
+  background: var(--black2);
+  border-top: 1px solid var(--line);
+  padding: 100px 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-heading {
+  font-family: 'Cormorant SC', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.contact-note {
+  font-size: 15px;
+  color: var(--cream2);
+  margin-top: 24px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.contact-fields { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  font-size: 14.5px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-lbl {
+  font-family: 'Jost', sans-serif;
+  font-size: 8.5px;
+  font-weight: 200;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  padding-top: 2px;
+}
+
+.contact-val { color: var(--cream2); }
+
+/* ─── FOOTER ─────────────────────────────── */
+footer {
+  padding: 52px 60px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: 'Cormorant SC', serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: var(--cream3);
+}
+
+.footer-copy {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 200;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.footer-links a {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px;
+  font-weight: 200;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream3);
+  text-decoration: none;
+  transition: color .3s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* ─── SCROLL REVEAL ─────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .22s; }
+.reveal-delay-3 { transition-delay: .36s; }
+.reveal-delay-4 { transition-delay: .5s; }
+.reveal-delay-5 { transition-delay: .64s; }
+.reveal-delay-6 { transition-delay: .78s; }
+
+/* ─── ANIMATIONS ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(1.15); }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 24px 28px; }
+  .nav-links { gap: 24px; }
+  .section { padding: 80px 28px; }
+  #about { grid-template-columns: 1fr; gap: 52px; }
+  .sectors-grid { grid-template-columns: 1fr; }
+  .sector-item { border-right: none !important; border-top: 1px solid var(--line) !important; }
+  .sector-item:first-child { border-top: none !important; }
+  .numbers-grid { grid-template-columns: repeat(2,1fr); }
+  .leadership-grid { grid-template-columns: 1fr; }
+  .leader-item.chairman { grid-template-columns: 1fr; gap: 28px; }
+  .leader-item:nth-child(even) { border-right: none; }
+  .leader-item { border-right: none !important; }
+  .offices-grid { grid-template-columns: 1fr; gap: 32px; }
+  #contact-band { grid-template-columns: 1fr; gap: 48px; }
+  footer { flex-direction: column; gap: 20px; text-align: center; }
+  .footer-links { justify-content: center; }
+  body { cursor: auto; }
+  .cursor { display: none; }
+  #legacy-band, #contact-band { padding: 80px 28px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Morello Group</a>
+  <ul class="nav-links">
+    <li><a href="#about-section">About</a></li>
+    <li><a href="#sectors-wrap">Sectors</a></li>
+    <li><a href="#leadership-section">Leadership</a></li>
+    <li><a href="#offices-section">Offices</a></li>
+    <li><a href="#contact-section">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Private Family Office · Since 1952</p>
+    <h1 class="hero-title">Morello<br>Group</h1>
+    <div class="hero-rule"></div>
+    <p class="hero-tagline">Infrastructure. Heritage. Legacy.</p>
+    <p class="hero-year">Est. MCMLII · Reggio Calabria</p>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about-section">
+  <div class="section">
+    <div id="about">
+      <div class="reveal">
+        <div class="section-label">About</div>
+        <h2 class="section-heading">Seven decades of<br>quiet permanence</h2>
+        <p class="section-body">The Morello Group is a privately held family office with operations across infrastructure, hospitality, cultural heritage, and international investment. Founded in 1952 by the Morello family, the Group has grown over three generations from its roots in Calabria into one of Europe's most enduring private conglomerates.</p>
+        <p class="section-body" style="margin-top:18px;">We do not seek recognition. We seek results that outlast the people who create them. Our work is measured not in quarters, but in generations.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="about-quote">
+          "There are institutions that announce themselves, and institutions that simply endure. We have always preferred to endure."
+          <cite>— Don Aurelio Morello, Chairman</cite>
+        </div>
+      </div>
+    </div>
+
+    <div class="numbers-grid" style="margin-top:80px;">
+      <div class="number-item reveal">
+        <span class="number-val">70+</span>
+        <span class="number-label">Years of Operation</span>
+      </div>
+      <div class="number-item reveal reveal-delay-1">
+        <span class="number-val">14</span>
+        <span class="number-label">Countries</span>
+      </div>
+      <div class="number-item reveal reveal-delay-2">
+        <span class="number-val">4</span>
+        <span class="number-label">Continents</span>
+      </div>
+      <div class="number-item reveal reveal-delay-3">
+        <span class="number-val">9</span>
+        <span class="number-label">Family Directors</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTORS -->
+<div id="sectors-wrap" class="section-full">
+  <div class="section" style="padding-bottom:52px;">
+    <div class="reveal">
+      <div class="section-label">Our Sectors</div>
+      <h2 class="section-heading">A diversified<br>legacy portfolio</h2>
+    </div>
+  </div>
+  <div class="sectors-grid">
+    <div class="sector-item reveal">
+      <div class="sector-num">01</div>
+      <div class="sector-name">Infrastructure &<br>Development</div>
+      <p class="sector-desc">Construction, civil engineering and real estate development across eleven European markets. The Morello Infrastructure Group operates under the highest standards of compliance and technical excellence.</p>
+      <div class="sector-line"></div>
+    </div>
+    <div class="sector-item reveal reveal-delay-1">
+      <div class="sector-num">02</div>
+      <div class="sector-name">Hospitality &<br>Lifestyle</div>
+      <p class="sector-desc">A curated portfolio of luxury hotels, private residences and lifestyle properties in Italy, Monaco, Switzerland and the Adriatic coast. Each property reflects decades of personal investment in detail.</p>
+      <div class="sector-line"></div>
+    </div>
+    <div class="sector-item reveal reveal-delay-2">
+      <div class="sector-num">03</div>
+      <div class="sector-name">Cultural Heritage<br>& The Arts</div>
+      <p class="sector-desc">Stewardship of historical properties, private art collections, and cultural preservation initiatives throughout Italy and Europe. Partnerships with leading institutions in Milan, Geneva, and London.</p>
+      <div class="sector-line"></div>
+    </div>
+    <div class="sector-item reveal reveal-delay-3">
+      <div class="sector-num">04</div>
+      <div class="sector-name">Institutional<br>Relations</div>
+      <p class="sector-desc">Strategic advisory and governmental relations at regional, national and European levels. The Group maintains long-standing relationships with regulatory bodies and public institutions across the continent.</p>
+      <div class="sector-line"></div>
+    </div>
+    <div class="sector-item reveal reveal-delay-4">
+      <div class="sector-num">05</div>
+      <div class="sector-name">International<br>Investments</div>
+      <p class="sector-desc">Private equity, venture capital, and strategic minority stakes in emerging markets. The family office manages long-horizon capital with a preference for industries where patient capital creates structural advantages.</p>
+      <div class="sector-line"></div>
+    </div>
+    <div class="sector-item reveal reveal-delay-5">
+      <div class="sector-num">06</div>
+      <div class="sector-name">Asian Markets &<br>Araya Collective</div>
+      <p class="sector-desc">Southeast Asian operations directed by Ginevra Morello through Araya Collective, Bangkok. Covering fashion, luxury lifestyle, brand consultancy and investment vehicles across the region's most dynamic economies.</p>
+      <div class="sector-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGACY BAND -->
+<div id="legacy-band">
+  <p class="legacy-quote reveal">"Power exercised with restraint is the only kind that survives its own ambitions."</p>
+  <p class="legacy-sub reveal reveal-delay-2">The Morello Principle — 1952</p>
+</div>
+
+<!-- LEADERSHIP -->
+<section id="leadership-section">
+  <div class="section">
+    <div class="reveal">
+      <div class="section-label">Leadership</div>
+      <h2 class="section-heading">The family at the<br>helm of the Group</h2>
+    </div>
+
+    <div class="leadership-grid" style="margin-top:52px;">
+
+      <!-- CHAIRMAN -->
+      <div class="leader-item chairman reveal">
+        <div class="leader-accent"></div>
+        <div class="chairman-left">
+          <div class="leader-name">Don Aurelio Morello</div>
+          <div class="leader-role">Chairman & Founder</div>
+          <p class="leader-bio">Founder of the Morello Group and its presiding Chairman for over five decades. Educated in law at the Università di Bologna, Don Aurelio has guided the Group through three generations of growth and transformation, maintaining an unwavering commitment to long-term thinking and institutional integrity.</p>
+        </div>
+        <div>
+          <p class="chairman-statement">"We were built on the understanding that permanence requires patience. Every decision we make is made for someone who has not yet been born into this family."</p>
+        </div>
+      </div>
+
+      <!-- SALVATORE -->
+      <div class="leader-item reveal">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Salvatore Morello</div>
+        <div class="leader-role">Director of Operations</div>
+        <p class="leader-bio">Oversees the Group's logistical infrastructure, transport operations and terminal management across Southern Europe. Leads the Morello Logistics Group with a focus on operational efficiency and port infrastructure development.</p>
+      </div>
+
+      <!-- CONCETTA -->
+      <div class="leader-item reveal reveal-delay-1">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Concetta Morello Caruso</div>
+        <div class="leader-role">Director of Institutional Relations</div>
+        <p class="leader-bio">Responsible for governmental and regulatory relations at national and European level. Operates between Rome, Brussels and Strasbourg, cultivating relationships that position the Group advantageously within the European regulatory landscape.</p>
+      </div>
+
+      <!-- DANTE -->
+      <div class="leader-item reveal">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Dante Arcuri Morello</div>
+        <div class="leader-role">Director of Strategic Development</div>
+        <p class="leader-bio">Leads the Group's partnership strategy and acquisition pipeline. A specialist in cross-family alliances and structural negotiations, Dante has overseen the integration of several major strategic partnerships into the Morello portfolio.</p>
+      </div>
+
+      <!-- LORENZO -->
+      <div class="leader-item reveal reveal-delay-1">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Lorenzo Morello</div>
+        <div class="leader-role">Strategic Counsel</div>
+        <p class="leader-bio">Senator of the Italian Republic and strategic counsel to the Group. Educated at Oxford, Lorenzo provides the Group with insight and access at the highest levels of European political and legislative life.</p>
+      </div>
+
+      <!-- ROSA -->
+      <div class="leader-item reveal">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Rosa Morello Amendola</div>
+        <div class="leader-role">Director of Cultural Heritage</div>
+        <p class="leader-bio">Oversees the Group's portfolio of historical properties and cultural preservation partnerships. Director of creative and curatorial strategy for the Morello family's private estate network, with active collaboration with preservation institutes in Florence and Siena.</p>
+      </div>
+
+      <!-- SEBASTIANO -->
+      <div class="leader-item reveal reveal-delay-1">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Sebastiano A. Morello</div>
+        <div class="leader-role">Director of Global Security</div>
+        <p class="leader-bio">Leads the Group's global risk management and corporate security division. With extensive operational experience across Southeast Asia and Europe, Sebastiano has built the Group's security infrastructure into one of the most sophisticated in the private sector.</p>
+      </div>
+
+      <!-- CELESTE -->
+      <div class="leader-item reveal">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Celeste Morello</div>
+        <div class="leader-role">Director of Cultural Assets</div>
+        <p class="leader-bio">Directs the authentication, valuation, and strategic movement of the Group's art and cultural asset portfolio. A recognized authority in European art markets, Celeste operates across Milan, Geneva, Paris, and London with an unmatched network of institutional relationships.</p>
+      </div>
+
+      <!-- ETTORE -->
+      <div class="leader-item reveal reveal-delay-1">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Ettore Morello</div>
+        <div class="leader-role">Director of Investment & Emerging Markets</div>
+        <p class="leader-bio">Manages the Group's venture capital and new market expansion portfolio. One of the youngest senior directors in the Group's history, Ettore has led the identification and structuring of investments in six emerging markets over the past four years.</p>
+      </div>
+
+      <!-- MIU -->
+      <div class="leader-item reveal">
+        <div class="leader-accent"></div>
+        <div class="leader-name">Ginevra Morello</div>
+        <div class="leader-role">Director, Asian Operations · CEO, Araya Collective</div>
+        <p class="leader-bio">Directs the Group's Southeast Asian strategy and portfolio from Bangkok. As founder and CEO of Araya Collective, Ginevra has built one of the region's most prominent luxury lifestyle and brand consultancy platforms — with a presence spanning Bangkok, Tokyo, Paris and Dubai.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OFFICES -->
+<section id="offices-section">
+  <div class="section">
+    <div class="reveal">
+      <div class="section-label">Global Presence</div>
+      <h2 class="section-heading">Our offices</h2>
+    </div>
+    <div class="offices-grid" style="margin-top:52px;">
+      <div class="office-item reveal">
+        <div class="office-tag">Headquarters</div>
+        <div class="office-city">Milan</div>
+        <p class="office-addr">Via Monte Napoleone, 12<br>20121 Milan, Italy<br><br>+39 02 7600 0000<br>info@morellogroup.it</p>
+      </div>
+      <div class="office-item reveal reveal-delay-1">
+        <div class="office-tag">Private Office</div>
+        <div class="office-city">Geneva</div>
+        <p class="office-addr">Rue du Rhône, 80<br>1204 Geneva, Switzerland<br><br>+41 22 000 0000<br>geneva@morellogroup.it</p>
+      </div>
+      <div class="office-item reveal reveal-delay-2">
+        <div class="office-tag">Regional — South Italy</div>
+        <div class="office-city">Reggio Calabria</div>
+        <p class="office-addr">Via Torrione, 4<br>89122 Reggio Calabria, Italy<br><br>+39 0965 000 000<br>sud@morellogroup.it</p>
+      </div>
+      <div class="office-item reveal reveal-delay-3">
+        <div class="office-tag">Representative Office</div>
+        <div class="office-city">London</div>
+        <p class="office-addr">Mayfair, London W1J<br>United Kingdom<br><br>+44 20 0000 0000<br>london@morellogroup.it</p>
+      </div>
+      <div class="office-item reveal reveal-delay-4">
+        <div class="office-tag">Asian Operations</div>
+        <div class="office-city">Bangkok</div>
+        <p class="office-addr">Araya Collective HQ<br>Sukhumvit Road, Bangkok 10110<br>Thailand<br><br>+66 2 000 0000<br>asia@arayacollective.co</p>
+      </div>
+      <div class="office-item reveal reveal-delay-5">
+        <div class="office-tag">Representative Office</div>
+        <div class="office-city">Dubai</div>
+        <p class="office-addr">DIFC, Gate Village 3<br>Dubai, UAE<br><br>+971 4 000 0000<br>dubai@morellogroup.it</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT BAND -->
+<div id="contact-section" style="background: var(--black2); border-top: 1px solid var(--line);">
+  <div id="contact-band">
+    <div class="reveal">
+      <h2 class="contact-heading">Confidential<br>Enquiries</h2>
+      <p class="contact-note">The Morello Group does not accept unsolicited proposals. Introductions are made by referral only. For existing relationships and institutional counterparties, our principal offices are available at the coordinates below.</p>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="contact-fields">
+        <div class="contact-row">
+          <span class="contact-lbl">Press</span>
+          <span class="contact-val">press@morellogroup.it</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-lbl">Legal</span>
+          <span class="contact-val">legal@morellogroup.it</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-lbl">Partnerships</span>
+          <span class="contact-val">By referral only</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-lbl">Araya</span>
+          <span class="contact-val">info@arayacollective.co</span>
+        </div>
+        <div class="contact-row">
+          <span class="contact-lbl">Security</span>
+          <span class="contact-val">security@morellogroup.it</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Morello Group</div>
+  <span class="footer-copy">© 2024 Morello Family Office S.p.A.</span>
+  <ul class="footer-links">
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <li><a href="#">Compliance</a></li>
+  </ul>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+document.querySelectorAll('a, button, .sector-item, .leader-item, .number-item').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+  el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+});
+
+function animateCursor() {
+  cx += (mx - cx) * 0.12;
+  cy += (my - cy) * 0.12;
+  cursor.style.left = cx + 'px';
+  cursor.style.top  = cy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav active highlight
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks  = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 200) current = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold3)' : '';
+  });
+});
+</script>
+</body>
+</html>
